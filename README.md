@@ -1,126 +1,67 @@
-# Misconception Detection and Question Difficulty Analysis Web App
+# EduFeedback Intelligence Platform
 
-## 📘 Overview
+EduFeedback is a full-stack institutional intelligence web app for analyzing student feedback, surfacing faculty and department trends, forecasting risk, and supporting RAG-style copilot queries over the feedback corpus.
 
-This repository contains a comprehensive web application for **detecting student misconceptions** and **analyzing question difficulty** using advanced machine learning and natural language processing (NLP) techniques. The system integrates backend ML models, a web-based interface, and MATLAB-based result analysis tools to provide educators with data-driven insights into student understanding.
+## What The Project Includes
 
----
+- A branded landing page and themed login flow.
+- Dashboard, sentiment, faculty, risk, audit, archive, feedback, and copilot pages.
+- FastAPI analytics APIs backed by SQLite, vector search, and cached materialized snapshots.
+- Manual live-review analysis with optional save-to-dataset flow.
+- CSV ingestion, optional Google Sheets ingestion, and seeded public demo data.
+- Markdown report generation plus retrieval-backed chat answers.
 
-## 🚀 Features
+## Interface Gallery
 
-- **Misconception Detection:** Uses transformer-based NLP models to classify and identify misconceptions in student responses.  
-- **Question Difficulty Analysis:** Predicts difficulty levels of questions using feature-based regression and neural architectures.  
-- **Result Analysis (MATLAB):** Includes MATLAB scripts to visualize and analyze model performance metrics, confusion matrices, and ROC curves.  
-- **Interactive Web Interface:** Flask-powered frontend for uploading questions, viewing predictions, and analyzing student responses.  
-- **Data Preprocessing Pipeline:** Cleans and normalizes text inputs with tokenization, stopword removal, and vectorization.  
+| Preview 01 | Preview 02 |
+| --- | --- |
+| ![Preview 01](images/Screenshot%202026-03-28%20120646.png) | ![Preview 02](images/Screenshot%202026-03-28%20120700.png) |
 
----
+| Preview 03 | Preview 04 |
+| --- | --- |
+| ![Preview 03](images/Screenshot%202026-03-28%20120706.png) | ![Preview 04](images/Screenshot%202026-03-28%20120717.png) |
 
-## 🧠 Methodology
+More UI snapshots are available in the top-level `images/` folder.
 
-### 1. Data Preprocessing
-- Tokenization and lemmatization of input text.  
-- Vectorization using TF-IDF and word embeddings.  
-- Outlier handling and normalization for numerical attributes.  
+## Repo Layout
 
-### 2. Model Architecture
-- Transformer-based feature extraction using BERT or DistilBERT for actual method comparison
-- Feedforward neural networks for classification and regression tasks in analysis.  
-- Fine-tuning for domain-specific educational datasets.  
+- `backend/`: FastAPI app, analytics services, ingestion pipeline, tests, and local startup helpers.
+- `frontend/`: Next.js app router UI and shared components.
+- `RUN_BOTH.txt`: quick local run notes.
+- `start_local.py`: root helper that launches the backend with the project environment.
 
-### 3. Result Analysis (MATLAB)
-- MATLAB scripts under the `Result Analysis` folder perform:
-  - Model accuracy and loss visualization  
-  - Confusion matrix and classification reports  
-  - ROC and Precision-Recall curve generation  
-  - Comparative metric evaluation across model versions  
+## Local Run
 
----
+1. Start the backend from the repo root:
 
-## 🧩 Project Structure
-
-```
-Misconception-Detection-and-Question-Difficulty-Analysis-Web-App/
-│
-├── static/                      # CSS, JS, and image assets
-├── templates/                   # HTML frontend templates
-├── models/                      # Trained ML models and scripts
-├── Result Analysis/             
-│   ├── MATLAB.m                  # MATLAB script for performance visualization
-                                  # Generates confusion matrix heatmaps
-├── app.py                        # Flask main application file
-├── requirements.txt              # Python dependencies
-├── README.md                     # Documentation
-└── data/                         # Sample datasets
+```powershell
+python start_local.py
 ```
 
----
+2. Start the frontend in a second terminal:
 
-## ⚙️ Installation
-
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/Zian-Surani/Misconception-Detection-and-Question-Difficulty-Analysis-Web-App.git
-   cd Misconception-Detection-and-Question-Difficulty-Analysis-Web-App
-   ```
-
-2. Install dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-3. Run the application:
-   ```bash
-   python app.py
-   ```
-
-4. Access the app locally at:  
-   **http://127.0.0.1:5000/**
-
----
-
-## 🧪 Running MATLAB Result Analysis
-
-Navigate to the `Result Analysis` folder and run the desired script:
-```matlab
-cd('Result Analysis')
-run('MATLAB.m')
+```powershell
+cd frontend
+npm install
+npm run dev
 ```
 
-Ensure MATLAB has access to exported CSV logs or JSON outputs from the model for accurate visualization.
+3. Open `http://localhost:3000`.
 
----
+Default seeded login:
 
-## 📊 Metrics Evaluated
+- Email: `admin@edu.ai`
+- Password: `password123`
 
-| Metric | Description |
-|---------|--------------|
-| **Accuracy** | Correct predictions over total predictions |
-| **Precision** | Positive predictions that were actually correct |
-| **Recall** | Correctly identified positive samples |
-| **F1-Score** | Harmonic mean of precision and recall |
-| **AUC-ROC** | Trade-off between sensitivity and specificity |
+## Environment Notes
 
----
+- `backend/.env` and `backend/.env.local` are local-only and should not be committed.
+- `backend/.env.example` is the safe public template for GitHub.
+- Gemini or OpenAI keys improve report and copilot generation quality.
+- Google Sheets ingestion requires a service-account JSON path and a shared sheet.
+- The backend works without Redis and without Reddit.
 
-## 🧩 Future Enhancements
+## GitHub Notes
 
-- Integration with student learning management systems (LMS)  
-- Real-time adaptive difficulty prediction  
-- Support for multilingual student response analysis  
-- Cloud-based deployment using Docker and Google Cloud Run  
-
----
-
-## 👨‍💻 Contributors
-
-- **Vaishnavi Soni** – Project Lead & Developer  
-- **Rituraj Kushwaha** – Research & Model Evaluation  
-- **Zian Rajeshkumar Surani** – Backend Developer and Research Analyst
-
----
-
-## 📜 License
-
-This project is licensed under the MIT License.  
-See the [LICENSE](LICENSE) file for details.
+- Local databases, virtual environments, `.next`, and `node_modules` are ignored by the root `.gitignore`.
+- The repo keeps only the app code, docs, and reproducible configuration that matter for collaboration.

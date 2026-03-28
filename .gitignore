@@ -1,0 +1,31 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+
+# Backend local files
+backend/.env
+backend/.env.local
+backend/venv/
+backend/venv_clean/
+backend/.pytest_cache/
+backend/edufeedback.db
+backend/data/chroma/
+backend/data/datasets/
+backend/data/models/
+backend/data/reports/
+
+# Frontend local files
+frontend/node_modules/
+frontend/.next/
+frontend/tsconfig.tsbuildinfo
+frontend/next-env.d.ts
+frontend/*.log
+
+# Generated data
+*.db

@@ -1,43 +1,38 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# EduFeedback Frontend
 
-## Getting Started
+Next.js frontend for the EduFeedback Intelligence Platform. It provides the landing page, login flow, dashboard analytics views, audit tools, archive/report UI, and retrieval copilot interface.
 
-First, run the development server:
-
-```bash
-npm i
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-If your frontend needs to call the local backend during development, set the backend URL in PowerShell before starting Next.js:
+## Run Locally
 
 ```powershell
-$env:BACKEND_URL = "http://127.0.0.1:8000"
+npm install
+npm run dev
 ```
 
-## Learn More
+Open `http://localhost:3000`.
 
-To learn more about Next.js, take a look at the following resources:
+For a production check:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```powershell
+npm run build
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## App Sections
 
-## Deploy on Vercel
+- `/`: landing page
+- `/login`: themed authentication page
+- `/dashboard`: executive pulse and intervention snapshot
+- `/feedback`: feedback intelligence feed and live review intake
+- `/sentiment`: department sentiment flow and inference cards
+- `/faculty`: faculty leaderboard and scatter analytics
+- `/risk`: institutional risk forecast
+- `/audit`: ingestion, validation, health, and quality panels
+- `/archive`: datasets and report history
+- `/copilot`: RAG-style institutional question answering
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Implementation Notes
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Uses the App Router under `src/app/`.
+- Shared shell/charts/cards live in `src/components/`.
+- API/auth helpers live in `src/lib/` and `src/contexts/`.
+- Requests proxy to the FastAPI backend via `next.config.ts`.

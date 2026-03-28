@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EduFeedback AI - Faculty Analytics</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;400;600;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "inverse-on-surface": "#313030",
+              "on-background": "#e5e2e1",
+              "surface-dim": "#131313",
+              "surface-container-lowest": "#0e0e0e",
+              "surface-container-high": "#2a2a2a",
+              "on-surface": "#e5e2e1",
+              "tertiary-fixed": "#efdbff",
+              "surface-container-low": "#1c1b1b",
+              "secondary-fixed": "#e5e2e1",
+              "on-error": "#690005",
+              "on-tertiary": "#480081",
+              "surface-tint": "#adc6ff",
+              "secondary-container": "#474746",
+              "on-secondary-container": "#b7b5b4",
+              "inverse-surface": "#e5e2e1",
+              "on-secondary-fixed-variant": "#474746",
+              "surface-container-highest": "#353534",
+              "primary": "#adc6ff",
+              "surface-variant": "#353534",
+              "on-secondary-fixed": "#1c1b1b",
+              "background": "#131313",
+              "inverse-primary": "#005bc1",
+              "tertiary": "#dcb8ff",
+              "error-container": "#93000a",
+              "on-error-container": "#ffdad6",
+              "surface-container": "#201f1f",
+              "on-tertiary-fixed-variant": "#6700b5",
+              "on-tertiary-container": "#3f0072",
+              "secondary": "#c8c6c5",
+              "primary-fixed": "#d8e2ff",
+              "error": "#ffb4ab",
+              "on-primary-fixed-variant": "#004493",
+              "tertiary-fixed-dim": "#dcb8ff",
+              "on-secondary": "#313030",
+              "on-tertiary-fixed": "#2c0051",
+              "primary-fixed-dim": "#adc6ff",
+              "surface": "#131313",
+              "secondary-fixed-dim": "#c8c6c5",
+              "on-primary": "#002e69",
+              "surface-bright": "#3a3939",
+              "outline-variant": "#414755",
+              "on-surface-variant": "#c1c6d7",
+              "outline": "#8b90a0",
+              "on-primary-container": "#00285c",
+              "tertiary-container": "#b56eff",
+              "on-primary-fixed": "#001a41",
+              "primary-container": "#4b8eff"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .intelligence-pulse {
+            box-shadow: 0 0 0 0 rgba(181, 110, 255, 0.4);
+            animation: pulse 2s infinite cubic-bezier(0.66, 0, 0, 1);
+        }
+        @keyframes pulse {
+            to { box-shadow: 0 0 0 12px rgba(181, 110, 255, 0); }
+        }
+        .clay-card {
+            background: linear-gradient(145deg, #1c1b1b, #0e0e0e);
+            box-shadow: inset 1px 1px 2px rgba(255,255,255,0.05), 4px 4px 12px rgba(0,0,0,0.5);
+        }
+        .glass-panel {
+            background: rgba(19, 19, 19, 0.6);
+            backdrop-filter: blur(24px);
+        }
+    </style>
+</head>
+<body class="bg-surface-container-lowest text-on-surface font-body selection:bg-primary/30">
+<!-- SideNavBar (Shared Component) -->
+<nav class="fixed left-0 top-0 h-full z-50 flex flex-col py-8 bg-neutral-900/80 dark:bg-[#0e0e0e] h-screen w-20 hover:w-64 transition-all duration-500 ease-[0.16,1,0.3,1] rounded-r-[3rem] border-r border-white/5 shadow-[4px_0px_24px_rgba(173,198,255,0.05)] group">
+<div class="px-6 mb-12 flex items-center overflow-hidden">
+<span class="text-2xl font-black tracking-tighter text-[#adc6ff] shrink-0">EF</span>
+<div class="ml-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<div class="font-['Manrope'] font-bold tracking-tight text-sm text-[#adc6ff] whitespace-nowrap">EduFeedback</div>
+<div class="text-[10px] text-neutral-500 uppercase tracking-widest whitespace-nowrap">Sovereign Intelligence</div>
+</div>
+</div>
+<div class="flex-1 flex flex-col gap-4">
+<!-- Intelligence Hub (Active for Analytics) -->
+<a class="flex items-center h-12 mx-4 rounded-xl transition-all duration-400 bg-gradient-to-r from-[#4b8eff]/20 to-transparent text-[#adc6ff] border-l-4 border-[#adc6ff] shadow-[0_0_15px_rgba(181,110,255,0.3)]" href="#">
+<span class="material-symbols-outlined ml-3 shrink-0" data-icon="insights">insights</span>
+<span class="ml-4 font-['Manrope'] font-bold tracking-tight text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap">Intelligence Hub</span>
+</a>
+<a class="flex items-center h-12 mx-4 rounded-xl transition-all duration-300 text-neutral-500 hover:text-neutral-200 hover:bg-white/5 group/item" href="#">
+<span class="material-symbols-outlined ml-3 shrink-0" data-icon="security_update_good">security_update_good</span>
+<span class="ml-4 font-['Manrope'] font-bold tracking-tight text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap">Audit Engine</span>
+</a>
+<a class="flex items-center h-12 mx-4 rounded-xl transition-all duration-300 text-neutral-500 hover:text-neutral-200 hover:bg-white/5 group/item" href="#">
+<span class="material-symbols-outlined ml-3 shrink-0" data-icon="grid_view">grid_view</span>
+<span class="ml-4 font-['Manrope'] font-bold tracking-tight text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap">Risk Matrix</span>
+</a>
+<a class="flex items-center h-12 mx-4 rounded-xl transition-all duration-300 text-neutral-500 hover:text-neutral-200 hover:bg-white/5 group/item" href="#">
+<span class="material-symbols-outlined ml-3 shrink-0" data-icon="waves">waves</span>
+<span class="ml-4 font-['Manrope'] font-bold tracking-tight text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap">Sentiment Flow</span>
+</a>
+<a class="flex items-center h-12 mx-4 rounded-xl transition-all duration-300 text-neutral-500 hover:text-neutral-200 hover:bg-white/5 group/item" href="#">
+<span class="material-symbols-outlined ml-3 shrink-0" data-icon="account_balance">account_balance</span>
+<span class="ml-4 font-['Manrope'] font-bold tracking-tight text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap">Institutional Archive</span>
+</a>
+</div>
+<div class="mt-auto px-4">
+<a class="flex items-center h-12 rounded-xl transition-all duration-300 text-neutral-500 hover:text-neutral-200 hover:bg-white/5" href="#">
+<span class="material-symbols-outlined ml-3 shrink-0" data-icon="settings_slow_motion">settings_slow_motion</span>
+<span class="ml-4 font-['Manrope'] font-bold tracking-tight text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap">System Settings</span>
+</a>
+</div>
+</nav>
+<!-- TopNavBar (Shared Component) -->
+<header class="fixed top-0 right-0 left-20 z-40 flex justify-between items-center px-8 bg-[#0e0e0e]/60 backdrop-blur-2xl docked full-width h-20 border-b border-white/10 shadow-[0_4px_30px_rgba(0,0,0,0.5)]">
+<div class="flex items-center gap-8">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-neutral-500 group-focus-within:text-primary transition-colors" data-icon="search">search</span>
+<input class="bg-surface-container-lowest border-none rounded-full py-2 pl-12 pr-6 text-xs font-['Manrope'] tracking-wide w-64 focus:ring-1 focus:ring-tertiary/40 transition-all outline-none" placeholder="Audit query..." type="text"/>
+</div>
+<nav class="flex gap-8">
+<a class="text-neutral-400 hover:text-white font-['Manrope'] font-semibold tracking-tight text-xs uppercase transition-all duration-300" href="#">Semester Alpha</a>
+<a class="text-[#dcb8ff] font-bold underline-offset-8 decoration-2 font-['Manrope'] tracking-tight text-xs uppercase" href="#">Institution Prime</a>
+</nav>
+</div>
+<div class="flex items-center gap-6">
+<button class="text-neutral-400 hover:text-white transition-colors relative">
+<span class="material-symbols-outlined" data-icon="notifications_active">notifications_active</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-primary rounded-full"></span>
+</button>
+<button class="text-neutral-400 hover:text-white transition-colors">
+<span class="material-symbols-outlined" data-icon="query_stats">query_stats</span>
+</button>
+<div class="flex items-center gap-3 pl-6 border-l border-white/10">
+<div class="text-right">
+<div class="text-[10px] font-bold text-on-surface leading-none mb-1">AUDITOR.01</div>
+<div class="text-[8px] text-neutral-500 uppercase tracking-tighter">Chief Inspector</div>
+</div>
+<img class="w-10 h-10 rounded-full object-cover border-2 border-primary/20 p-0.5" data-alt="Close-up portrait of a professional man in high-tech office environment, cool moody lighting, sharp focus on eyes" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtc8NWK1VZTpkaE4UfA6Se0YG09-cxCi5SC9x7O1naC5mbMLYv-v3hIXOYX4NeYYGno59xbVu9SXP0yWIYVuj9uX5-zv2Rkajudh8OymcN7D059HoTjDUEBRccQkEVfz6tZbuR_ZuvWoQCl5hVMhSxOona8W_kPRbznPLb35cRkOZFNSOnwHJNFGmcgkOvZnAhRg1OtPInUUsuWbmnCbpo7z4K5MUiLweY7qzqDntShrbHUlwwJ0FS405kJvuL9UkP-pB1XuNiv-Ju"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-20 pt-28 px-12 pb-12 min-h-screen">
+<!-- Header Section -->
+<header class="mb-16 flex justify-between items-end">
+<div class="max-w-2xl">
+<h1 class="text-6xl font-headline font-extrabold tracking-tighter text-on-surface mb-4">Faculty <span class="text-primary-fixed-dim">Analytics</span></h1>
+<p class="text-on-surface-variant font-light leading-relaxed max-w-lg">Advanced biometric sentiment parsing and semantic auditing across all departmental interactions. Institutional equilibrium at a glance.</p>
+</div>
+<div class="flex gap-4">
+<div class="px-6 py-3 clay-card rounded-2xl flex flex-col items-end">
+<span class="text-[10px] uppercase tracking-widest text-neutral-500 font-bold mb-1">Global Sentiment</span>
+<span class="text-2xl font-headline font-black text-primary">88.4%</span>
+</div>
+<div class="px-6 py-3 clay-card rounded-2xl flex flex-col items-end">
+<span class="text-[10px] uppercase tracking-widest text-neutral-500 font-bold mb-1">Risk Factor</span>
+<span class="text-2xl font-headline font-black text-tertiary">LOW</span>
+</div>
+</div>
+</header>
+<!-- Top: Faculty Sentiment Leaderboard -->
+<section class="mb-12">
+<div class="flex items-center justify-between mb-8">
+<h3 class="text-xs font-headline font-bold uppercase tracking-[0.2em] text-neutral-500">Sentiment Leaderboard / Top 5 Units</h3>
+<div class="h-px bg-white/10 flex-1 mx-8"></div>
+</div>
+<div class="grid grid-cols-5 gap-6">
+<!-- Rank 1 -->
+<div class="clay-card p-6 rounded-xl flex flex-col items-center text-center relative overflow-hidden group">
+<div class="absolute top-2 right-4 text-4xl font-black text-white/5 italic">01</div>
+<div class="relative mb-4">
+<img class="w-20 h-20 rounded-full object-cover border-4 border-primary/30 p-1" data-alt="Professional woman portrait, scholarly appearance, library background with soft lighting, high-end editorial style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBsAi32aYtnzOP-XiaZXZYw-JOHuD1UMjElOi02_3bP_FH6Vhj7YZmIzCraKN9ZD9Sd6e3ICTAXZrzEEYMzeDq32qU4BvVkXqjMyOOywF7dwtgFxXNxKcQo4YN1a0JmjXwSOZvTLJGOQLW3SSQER2tbL04gbUdh98691i_LK1gKlH3ipFby0L8nVtXrAHRuaLF-E05imEkR1PTjyIDm8Q1uW7GXIUswbqkjCL13Wz_y6pM-X0Xan44UHg5f9nOWaR0hN4w9kJflUC-z"/>
+<div class="absolute -bottom-1 -right-1 bg-primary text-on-primary-fixed p-1 rounded-full intelligence-pulse">
+<span class="material-symbols-outlined text-sm block" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+<h4 class="font-headline font-bold text-on-surface">Dr. Elena Vance</h4>
+<p class="text-[10px] text-neutral-500 uppercase tracking-wider mb-4">Quantum Physics</p>
+<div class="w-full bg-white/5 h-1 rounded-full overflow-hidden mb-2">
+<div class="bg-primary h-full w-[96%]" style="box-shadow: 0 0 10px rgba(173,198,255,0.5)"></div>
+</div>
+<span class="text-sm font-black text-primary">9.8/10</span>
+</div>
+<!-- Rank 2 -->
+<div class="clay-card p-6 rounded-xl flex flex-col items-center text-center group">
+<div class="absolute top-2 right-4 text-4xl font-black text-white/5 italic">02</div>
+<div class="relative mb-4">
+<img class="w-20 h-20 rounded-full object-cover border-4 border-white/5 p-1" data-alt="Academic male researcher, glasses, contemporary office, bright natural light, crisp look" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxfeEYVrilWKkZgEQeaxizjNlU4Ju0g3KU18VCqXhFpdkDCE4JkLFsx9aZED2ZOVFDmod3UMdlfDWZFBsrhzOOr4va_R1_nZh3I-sYcILx9fMuCExuNzPMpUSfrT1Ax8FdaFR9Bb2N0c97fVLdPGv21OM5EB3T5TafgPVahmwhwPnLku2Abx7Zq262YzT14yawAIWXv7xp2otVVNRKTPP7tZcHYxGcxGhjmqsFjhRbnk6-mrxv5nNxb4LYkvACIty0CdW3qq86HEZm"/>
+</div>
+<h4 class="font-headline font-bold text-on-surface">Prof. Marcus Thorne</h4>
+<p class="text-[10px] text-neutral-500 uppercase tracking-wider mb-4">Neural Architecture</p>
+<div class="w-full bg-white/5 h-1 rounded-full overflow-hidden mb-2">
+<div class="bg-primary/70 h-full w-[92%]"></div>
+</div>
+<span class="text-sm font-black text-on-surface/80">9.2/10</span>
+</div>
+<!-- Rank 3 -->
+<div class="clay-card p-6 rounded-xl flex flex-col items-center text-center group">
+<div class="absolute top-2 right-4 text-4xl font-black text-white/5 italic">03</div>
+<div class="relative mb-4">
+<img class="w-20 h-20 rounded-full object-cover border-4 border-white/5 p-1" data-alt="Close-up portrait of senior academic woman, authoritative yet kind, soft studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAHGF-H9_JdbnMMJObiksQ_BhvZOgNYP6v5bOhuFOu8Lfu7SXsXOIuIEudm1vnsr0SgfKg_IB2v7Za64xh2hOL1n1xc2sCrxHwriURTO-JZkSP-F31ykkpcE9YXlrUbo0HCMdd-OwtnwaZt2ZhQuYXJtRVUEgqOeWbAE0UosOlxEmLrQKdW6p6-n0NoqmS9om8eHQBWT1AuocCOKJDZ8xkKa9htRYM6If9Qkg5Bx8tNVKvpjiaUt8O33qqHgfA_L2uTGySqkLoI4S-K"/>
+</div>
+<h4 class="font-headline font-bold text-on-surface">Dr. Sarah Kostic</h4>
+<p class="text-[10px] text-neutral-500 uppercase tracking-wider mb-4">Applied Ethics</p>
+<div class="w-full bg-white/5 h-1 rounded-full overflow-hidden mb-2">
+<div class="bg-primary/50 h-full w-[88%]"></div>
+</div>
+<span class="text-sm font-black text-on-surface/80">8.8/10</span>
+</div>
+<!-- Rank 4 -->
+<div class="clay-card p-6 rounded-xl flex flex-col items-center text-center group">
+<div class="absolute top-2 right-4 text-4xl font-black text-white/5 italic">04</div>
+<div class="relative mb-4">
+<img class="w-20 h-20 rounded-full object-cover border-4 border-white/5 p-1" data-alt="Modern professor, focused expression, creative workspace, vibrant cool colors" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDmYEyGnhkBHft-P1laUtAyN2dqAoHJYRQIaRMYLv702sIA-P8p8Gg7GjOACLC0onR1LOvouFkNsKvl9axUhXmnvApiIB2bj5mtfepV5GrkA1Rhqr_tHx13npYNRPjpw8TWHbwIPZ-qG2xBoiWO63YXqoXHLZ2bRdYgLCEfZHM4V1Ms6_xBoKULt9ItOoDubIdsjTPO706haUIBhZ0nT104wunpJmxUWds3payNZKO721f4IUGE6If8yQvS1tYyFXaX1VN5wWoE99Ru"/>
+</div>
+<h4 class="font-headline font-bold text-on-surface">Prof. Julian Chen</h4>
+<p class="text-[10px] text-neutral-500 uppercase tracking-wider mb-4">Cybernetic Arts</p>
+<div class="w-full bg-white/5 h-1 rounded-full overflow-hidden mb-2">
+<div class="bg-primary/30 h-full w-[84%]"></div>
+</div>
+<span class="text-sm font-black text-on-surface/80">8.4/10</span>
+</div>
+<!-- Rank 5 -->
+<div class="clay-card p-6 rounded-xl flex flex-col items-center text-center group">
+<div class="absolute top-2 right-4 text-4xl font-black text-white/5 italic">05</div>
+<div class="relative mb-4">
+<img class="w-20 h-20 rounded-full object-cover border-4 border-white/5 p-1" data-alt="Confident woman professor, business-casual, corporate educational setting, professional headshot" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDiLgacQK9Ew793CDDlXyuE3ldsrT9oZKzlxIfkusZ5ok-IuN7zQU4EYFyFxtOFwEq02XQ5UH2CdBtSlG806ajikB4U7ikHoIIkFgTk0CzwF-7Jhl9SlPZ81ZM-TJ5fYswpThdEEbhyn-Sjn3BbhUu_Ei1PBSEn7yzJOgiRjgYx5rfJ5Z2jHbt1NfFeKVcoj5B3sM4nGBss1gBfwhdBprp5lQIKd3bul5POLaA3y2fJ1NVjvCfq3CWa-I5pxfBHmE7X4fA-c0u7JEmA"/>
+</div>
+<h4 class="font-headline font-bold text-on-surface">Dr. Aisha Khan</h4>
+<p class="text-[10px] text-neutral-500 uppercase tracking-wider mb-4">Bio-Informatics</p>
+<div class="w-full bg-white/5 h-1 rounded-full overflow-hidden mb-2">
+<div class="bg-primary/20 h-full w-[81%]"></div>
+</div>
+<span class="text-sm font-black text-on-surface/80">8.1/10</span>
+</div>
+</div>
+</section>
+<!-- Middle: Analytics Visualization -->
+<section class="grid grid-cols-12 gap-8 mb-12">
+<!-- Radar Chart (60%) -->
+<div class="col-span-7 clay-card rounded-lg p-10 relative overflow-hidden flex flex-col justify-center items-center h-[500px]">
+<div class="absolute top-8 left-8">
+<h3 class="text-xs font-headline font-bold uppercase tracking-[0.2em] text-neutral-500 mb-2">Holographic Emotion Radar</h3>
+<div class="flex gap-2">
+<span class="flex items-center gap-2 text-[10px] text-primary"><span class="w-2 h-2 rounded-full bg-primary"></span> Current Term</span>
+<span class="flex items-center gap-2 text-[10px] text-neutral-600"><span class="w-2 h-2 rounded-full bg-neutral-600"></span> Institutional Mean</span>
+</div>
+</div>
+<!-- Simulated Radar Chart -->
+<div class="relative w-80 h-80">
+<!-- Background Circles -->
+<div class="absolute inset-0 border border-white/5 rounded-full"></div>
+<div class="absolute inset-[15%] border border-white/5 rounded-full"></div>
+<div class="absolute inset-[30%] border border-white/5 rounded-full"></div>
+<div class="absolute inset-[45%] border border-white/5 rounded-full"></div>
+<!-- Axis Lines -->
+<div class="absolute top-1/2 left-0 w-full h-[1px] bg-white/5"></div>
+<div class="absolute left-1/2 top-0 w-[1px] h-full bg-white/5"></div>
+<div class="absolute inset-0 rotate-45 border-l border-white/5 h-full left-1/2"></div>
+<div class="absolute inset-0 -rotate-45 border-l border-white/5 h-full left-1/2"></div>
+<!-- Radar Polygons (Visual Simulation) -->
+<svg class="absolute inset-0 w-full h-full drop-shadow-[0_0_15px_rgba(181,110,255,0.4)]" viewbox="0 0 100 100">
+<polygon fill="rgba(173,198,255,0.1)" points="50,10 85,30 80,75 50,90 20,75 15,30" stroke="#adc6ff" stroke-width="0.5"></polygon>
+<polygon fill="rgba(220,184,255,0.15)" points="50,25 70,40 65,65 50,75 35,65 30,40" stroke="#dcb8ff" stroke-width="1.5"></polygon>
+</svg>
+<!-- Labels -->
+<span class="absolute -top-6 left-1/2 -translate-x-1/2 text-[10px] uppercase font-bold text-neutral-400">Empathy</span>
+<span class="absolute top-1/4 -right-12 text-[10px] uppercase font-bold text-neutral-400">Clarity</span>
+<span class="absolute bottom-1/4 -right-12 text-[10px] uppercase font-bold text-neutral-400">Speed</span>
+<span class="absolute -bottom-6 left-1/2 -translate-x-1/2 text-[10px] uppercase font-bold text-neutral-400">Rigor</span>
+<span class="absolute bottom-1/4 -left-12 text-[10px] uppercase font-bold text-neutral-400">Innovation</span>
+<span class="absolute top-1/4 -left-12 text-[10px] uppercase font-bold text-neutral-400">Support</span>
+</div>
+<div class="absolute bottom-8 right-8 text-right">
+<p class="text-[10px] text-neutral-500 mb-1">AI Correlation Engine</p>
+<p class="text-xs font-bold text-tertiary">94.2% Structural Reliability</p>
+</div>
+</div>
+<!-- Complaint Density Bar Chart (40%) -->
+<div class="col-span-5 clay-card rounded-lg p-10 flex flex-col h-[500px]">
+<h3 class="text-xs font-headline font-bold uppercase tracking-[0.2em] text-neutral-500 mb-12">Complaint Density / Weekly Matrix</h3>
+<div class="flex-1 flex items-end justify-between gap-4 px-4 pb-4">
+<div class="flex-1 flex flex-col items-center group">
+<div class="w-full bg-white/5 rounded-t-xl h-[40%] group-hover:bg-error/20 transition-all duration-500 relative">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 text-[10px] font-bold opacity-0 group-hover:opacity-100 transition-opacity">12</div>
+</div>
+<span class="mt-4 text-[10px] text-neutral-600 font-bold uppercase">Mon</span>
+</div>
+<div class="flex-1 flex flex-col items-center group">
+<div class="w-full bg-white/5 rounded-t-xl h-[65%] group-hover:bg-error/20 transition-all duration-500 relative">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 text-[10px] font-bold opacity-0 group-hover:opacity-100 transition-opacity">18</div>
+</div>
+<span class="mt-4 text-[10px] text-neutral-600 font-bold uppercase">Tue</span>
+</div>
+<div class="flex-1 flex flex-col items-center group">
+<div class="w-full bg-white/5 rounded-t-xl h-[85%] border-t-2 border-error/50 bg-error/10 transition-all duration-500 relative">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 text-[10px] font-bold text-error">24</div>
+</div>
+<span class="mt-4 text-[10px] text-neutral-400 font-bold uppercase">Wed</span>
+</div>
+<div class="flex-1 flex flex-col items-center group">
+<div class="w-full bg-white/5 rounded-t-xl h-[50%] group-hover:bg-error/20 transition-all duration-500 relative">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 text-[10px] font-bold opacity-0 group-hover:opacity-100 transition-opacity">14</div>
+</div>
+<span class="mt-4 text-[10px] text-neutral-600 font-bold uppercase">Thu</span>
+</div>
+<div class="flex-1 flex flex-col items-center group">
+<div class="w-full bg-white/5 rounded-t-xl h-[30%] group-hover:bg-error/20 transition-all duration-500 relative">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 text-[10px] font-bold opacity-0 group-hover:opacity-100 transition-opacity">8</div>
+</div>
+<span class="mt-4 text-[10px] text-neutral-600 font-bold uppercase">Fri</span>
+</div>
+</div>
+<div class="mt-8 p-4 bg-error-container/10 rounded-2xl border border-error/20">
+<div class="flex items-center gap-3 text-error mb-2">
+<span class="material-symbols-outlined text-sm" data-icon="warning">warning</span>
+<span class="text-[10px] font-bold uppercase tracking-wider">Critical Alert</span>
+</div>
+<p class="text-[11px] text-on-error-container leading-relaxed">Spike detected in Wednesday feedback cycles related to 'Curriculum Pacing' in Faculty Alpha. Narrative audit recommended.</p>
+</div>
+</div>
+</section>
+<!-- Bottom: AI Narrative Insight Panel -->
+<section class="clay-card rounded-xl overflow-hidden relative border-t border-white/5">
+<div class="absolute top-0 left-0 w-1 h-full bg-gradient-to-b from-tertiary to-transparent"></div>
+<div class="p-12 glass-panel intelligence-pulse">
+<div class="flex justify-between items-start mb-10">
+<div class="flex items-center gap-4">
+<div class="p-3 bg-tertiary/20 rounded-xl">
+<span class="material-symbols-outlined text-tertiary" data-icon="auto_awesome">auto_awesome</span>
+</div>
+<div>
+<h2 class="text-2xl font-headline font-extrabold text-on-surface">AI Narrative Synthesis</h2>
+<p class="text-xs text-neutral-500 uppercase tracking-widest font-bold">Comprehensive Faculty Audit Report — Cycle Alpha-09</p>
+</div>
+</div>
+<button class="flex items-center gap-2 px-6 py-2 bg-white/5 hover:bg-white/10 transition-colors rounded-full border border-white/10 text-xs font-bold uppercase tracking-wider">
+<span class="material-symbols-outlined text-sm" data-icon="download">download</span>
+                        Export Archive
+                    </button>
+</div>
+<div class="grid grid-cols-12 gap-12">
+<div class="col-span-8">
+<div class="space-y-6 text-on-surface-variant font-light leading-relaxed text-lg">
+<p>
+                                The current institutional trajectory indicates a <span class="text-primary font-bold">92% alignment</span> with Semester Alpha objectives. Faculty sentiment remains overwhelmingly positive in core STEM departments, while the Humanities sector shows early signs of "Administrative Fatigue," likely correlated with the recent biometric integration.
+                            </p>
+<p>
+                                Key semantic clusters identify <span class="text-tertiary italic">"Autonomous Flexibility"</span> and <span class="text-tertiary italic">"Neural Rigor"</span> as the highest performing attributes among top-tier faculty. Conversely, the complaint density spike on Wednesday (88th percentile) originates from a localized dispute over instructional pacing within the Department of Quantum Mechanics.
+                            </p>
+<p>
+<strong class="text-on-surface block mb-2 font-bold uppercase text-xs tracking-widest">Recommended Action Protocol:</strong>
+                                Initiate an automated soft-pulse mediation for Faculty Unit 04. No direct human intervention is required at this stage; the system anticipates a 0.4% variance correction by the end of the current fiscal period.
+                            </p>
+</div>
+</div>
+<div class="col-span-4 flex flex-col gap-6">
+<div class="p-6 bg-surface-container-highest rounded-2xl">
+<div class="flex justify-between items-center mb-4">
+<span class="text-[10px] font-bold text-neutral-500 uppercase">Audit Reliability</span>
+<span class="text-xs font-black text-primary">HIGH</span>
+</div>
+<div class="w-full bg-black/40 h-1.5 rounded-full">
+<div class="bg-primary h-full w-[98.4%]"></div>
+</div>
+</div>
+<div class="p-6 bg-surface-container-highest rounded-2xl relative overflow-hidden">
+<div class="flex items-center gap-4 mb-4">
+<div class="w-10 h-10 rounded-lg bg-surface-container-low flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary" data-icon="hub">hub</span>
+</div>
+<div>
+<div class="text-[10px] font-bold text-neutral-500 uppercase">Contextual Links</div>
+<div class="text-sm font-bold text-on-surface">1,402 Neural Nodes</div>
+</div>
+</div>
+<div class="flex -space-x-3">
+<img class="w-8 h-8 rounded-full border-2 border-[#131313] object-cover" data-alt="Small avatar of professional student, clear skin, neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0J7iFzq8ItFqjgf7_a_g3-bS8oeGSkVCgbWron5uv6WQMaP0exAWEnYjMWbYOMgrks6D7oIH2aCEyuwvBA4QzVI-jPXCuyY2R0Gdfko8NhxCUEmb9LqChIGi-b0Ju7GZEcLlzArZcY4e7785TqbWBkeptOsQiPQ3kMXeZaJjIr5lptsyCCesMP4_SWWV07uRbt9XB-MPiwoYG-5qCn3gnsStLuMNS2ef_wwQdCxwzQl_0m3-cWOSw7Jk8Wd-wFTJ1ojpVo3rxQqT2"/>
+<img class="w-8 h-8 rounded-full border-2 border-[#131313] object-cover" data-alt="Academic profile avatar, studio light, focused expression" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA3EKGoqWNPKET_sl5WQx-9r7OMSvNNq1bHV1kX4ftXbnAFzfBHX89LuJDd1GtaW_uK4SKxtU7KSiXtzd1e7FfOs69C98mnQ4Ex_sGYdyeC8eaWlghuy2TSh0c9K3zu6f2M9lGFMY2pZ5D30QBN2tL9aHASiGYtxjFCT5hE_HmEmGvLoXqqbQX8N_8fufd8xYJQGBcun912Hl7Mm_hvj_hWdzx_9lbLyS45ojXvv9oN3nmLvf11yZE1OgyUonC7jdAai7ocCws7C0h_"/>
+<img class="w-8 h-8 rounded-full border-2 border-[#131313] object-cover" data-alt="Modern professional headshot, blue tones, minimalist aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBhZGyAxxEz5wVb35ML_UDTxY_hD7fGq6V9PlGAp6sJgtrxieU81gP6dVWNHPfjog0tFHb-v3UplV9Isv4lzKSnGfR4Z1E3rB6UZ7oUSWfu_B0UUp2GbjH4Cs1PNle_fOvIdQBIefY9b0bvWCnihPzniQGARSBaiCXO1CYzHUIbWDjH8J4HTxpn0F7PCYjTc-1qQBDVIBzSd4KMZOgNe9u7F6JosxHux1Fv_9EicwWKHBcH-73LZ40VbC9zNvQPnpDpGjH_wJxR5i5"/>
+<div class="w-8 h-8 rounded-full border-2 border-[#131313] bg-surface-container flex items-center justify-center text-[8px] font-bold">+1.3k</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Contextual FAB (Suppressed as per rules for Details/Analytics screens) -->
+</body></html>

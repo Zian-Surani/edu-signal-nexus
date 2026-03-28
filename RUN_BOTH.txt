@@ -1,0 +1,66 @@
+Run from the project root in PowerShell.
+
+## First-time setup
+
+### Backend
+```powershell
+cd backend
+python -m venv venv
+.\venv\Scripts\activate
+pip install -r requirements-local.txt
+```
+
+### Frontend
+```powershell
+cd frontend
+npm install
+```
+
+## Daily local development
+
+### Terminal 1 - Backend
+```powershell
+python start_local.py
+```
+
+Run that command from the project root. It always launches the backend with `backend\venv` and the correct working directory.
+
+If you prefer the manual backend startup, this still works:
+```powershell
+cd backend
+.\venv\Scripts\activate
+python start_local.py
+```
+
+Why this is lighter:
+- only watches `backend/app`
+- ignores `venv`, `venv_clean`, databases, reports, and cache folders
+- avoids the reloader walking huge directories and freezing the laptop
+
+Backend URL: http://127.0.0.1:8000
+API docs: http://127.0.0.1:8000/docs
+
+### Terminal 2 - Frontend
+```powershell
+cd frontend
+npm run dev
+```
+
+Frontend URL: http://127.0.0.1:3000
+
+## Default login
+
+- Email: `admin@edu.ai`
+- Password: `password123`
+
+## Quick troubleshooting
+
+- If the frontend shows `connect ECONNREFUSED 127.0.0.1:8000`, the backend is not running yet.
+- Wait for `Uvicorn running on http://127.0.0.1:8000` in the backend terminal before trying to log in.
+- If you see a `passlib` / `bcrypt` error mentioning `password cannot be longer than 72 bytes`, use the project launcher `python start_local.py` from the root or make sure your active Python environment has `bcrypt==4.0.1`.
+
+## Notes
+
+- The frontend now includes pages for dashboard, feedback, faculty, risk, sentiment, audit/pipeline, copilot, archive/reporting, and settings.
+- Local backend startup keeps heavyweight services lazy, so copilot/report/pipeline features load only when you use them.
+- If you want a report PDF, generate it from the Archive screen and download it from there.

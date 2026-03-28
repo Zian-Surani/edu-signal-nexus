@@ -1,0 +1,16 @@
+from __future__ import annotations
+
+from fastapi import APIRouter
+
+from app.api.routes import admin, analytics, auth, copilot, feedback, health, pipeline, reports
+
+
+api_router = APIRouter()
+api_router.include_router(health.router)
+api_router.include_router(auth.router)
+api_router.include_router(analytics.router)
+api_router.include_router(feedback.router)
+api_router.include_router(pipeline.router)
+api_router.include_router(copilot.router)
+api_router.include_router(reports.router)
+api_router.include_router(admin.router)

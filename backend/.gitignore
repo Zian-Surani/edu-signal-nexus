@@ -1,4 +1,12 @@
-venv
-_pycache_
-*.env
 .env
+.env.local
+__pycache__/
+.pytest_cache/
+*.pyc
+venv/
+venv_clean/
+edufeedback.db
+data/chroma/
+data/datasets/
+data/models/
+data/reports/

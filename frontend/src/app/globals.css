@@ -1,0 +1,131 @@
+@import "tailwindcss";
+@theme {
+  --color-inverse-on-surface: #313030;
+  --color-on-background: #e5e2e1;
+  --color-surface-dim: #131313;
+  --color-surface-container-lowest: #0e0e0e;
+  --color-surface-container-high: #2a2a2a;
+  --color-on-surface: #e5e2e1;
+  --color-tertiary-fixed: #efdbff;
+  --color-surface-container-low: #1c1b1b;
+  --color-secondary-fixed: #e5e2e1;
+  --color-on-error: #690005;
+  --color-on-tertiary: #480081;
+  --color-surface-tint: #adc6ff;
+  --color-secondary-container: #474746;
+  --color-on-secondary-container: #b7b5b4;
+  --color-inverse-surface: #e5e2e1;
+  --color-on-secondary-fixed-variant: #474746;
+  --color-surface-container-highest: #353534;
+  --color-primary: #adc6ff;
+  --color-surface-variant: #353534;
+  --color-on-secondary-fixed: #1c1b1b;
+  --color-background: #131313;
+  --color-inverse-primary: #005bc1;
+  --color-tertiary: #dcb8ff;
+  --color-error-container: #93000a;
+  --color-on-error-container: #ffdad6;
+  --color-surface-container: #201f1f;
+  --color-on-tertiary-fixed-variant: #6700b5;
+  --color-on-tertiary-container: #3f0072;
+  --color-secondary: #c8c6c5;
+  --color-primary-fixed: #d8e2ff;
+  --color-error: #ffb4ab;
+  --color-on-primary-fixed-variant: #004493;
+  --color-tertiary-fixed-dim: #dcb8ff;
+  --color-on-secondary: #313030;
+  --color-on-tertiary-fixed: #2c0051;
+  --color-primary-fixed-dim: #adc6ff;
+  --color-surface: #131313;
+  --color-secondary-fixed-dim: #c8c6c5;
+  --color-on-primary: #002e69;
+  --color-surface-bright: #3a3939;
+  --color-outline-variant: #414755;
+  --color-on-surface-variant: #c1c6d7;
+  --color-outline: #8b90a0;
+  --color-on-primary-container: #00285c;
+  --color-tertiary-container: #b56eff;
+  --color-on-primary-fixed: #001a41;
+  --color-primary-container: #4b8eff;
+
+  --font-headline: var(--font-manrope), "Manrope", sans-serif;
+  --font-body: var(--font-inter), "Inter", sans-serif;
+  --font-label: var(--font-inter), "Inter", sans-serif;
+
+  --radius-DEFAULT: 1rem;
+  --radius-lg: 2rem;
+  --radius-xl: 3rem;
+  --radius-full: 9999px;
+
+  --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-spin-slow: spin 30s linear infinite;
+  --animate-reverse-spin: reverse-spin 20s linear infinite;
+  --animate-glow-line: glow-line 3s ease-in-out infinite;
+  --animate-bounce-slow: bounce 4s infinite;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+  }
+  @keyframes reverse-spin {
+    from { transform: rotate(360deg); }
+    to { transform: rotate(0deg); }
+  }
+  @keyframes glow-line {
+    0%, 100% { opacity: 0.3; stroke-width: 1px; }
+    50% { opacity: 1; stroke-width: 2px; }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  -webkit-overflow-scrolling: touch;
+}
+
+input,
+select,
+textarea {
+  outline: none;
+}
+
+.material-symbols-outlined {
+    font-family: 'Material Symbols Outlined' !important;
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    display: inline-block;
+    line-height: 1;
+}
+
+.radar-sweep {
+    background: conic-gradient(from 0deg at 50% 50%, transparent 0deg, rgba(173, 198, 255, 0.03) 180deg, transparent 360deg);
+}
+
+.intelligence-pulse {
+    box-shadow: 0 0 20px 4px rgba(220, 184, 255, 0.4);
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.clay-surface, .clay-card {
+    background: linear-gradient(145deg, #201f1f, #131313);
+    box-shadow: 8px 8px 24px #0a0a0a, -2px -2px 8px rgba(255,255,255,0.02), inset 1px 1px 2px rgba(255,255,255,0.05);
+    backdrop-filter: blur(10px);
+    border-radius: 2rem;
+}
+
+.holographic-grid {
+    background-image: linear-gradient(rgba(173, 198, 255, 0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(173, 198, 255, 0.1) 1px, transparent 1px);
+    background-size: 20px 20px;
+    mask-image: radial-gradient(circle, black, transparent);
+}
+
+.neural-orb-glow {
+    box-shadow: 0 0 120px 40px rgba(173, 198, 255, 0.2), inset 0 0 60px rgba(220, 184, 255, 0.3);
+}
+
+.glow-tail {
+    filter: drop-shadow(0 0 8px #adc6ff);
+}

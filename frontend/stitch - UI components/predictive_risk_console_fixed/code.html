@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EduFeedback AI | Predictive Risk Console</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;400;600;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "inverse-on-surface": "#313030",
+              "on-background": "#e5e2e1",
+              "surface-dim": "#131313",
+              "surface-container-lowest": "#0e0e0e",
+              "surface-container-high": "#2a2a2a",
+              "on-surface": "#e5e2e1",
+              "tertiary-fixed": "#efdbff",
+              "surface-container-low": "#1c1b1b",
+              "secondary-fixed": "#e5e2e1",
+              "on-error": "#690005",
+              "on-tertiary": "#480081",
+              "surface-tint": "#adc6ff",
+              "secondary-container": "#474746",
+              "on-secondary-container": "#b7b5b4",
+              "inverse-surface": "#e5e2e1",
+              "on-secondary-fixed-variant": "#474746",
+              "surface-container-highest": "#353534",
+              "primary": "#adc6ff",
+              "surface-variant": "#353534",
+              "on-secondary-fixed": "#1c1b1b",
+              "background": "#131313",
+              "inverse-primary": "#005bc1",
+              "tertiary": "#dcb8ff",
+              "error-container": "#93000a",
+              "on-error-container": "#ffdad6",
+              "surface-container": "#201f1f",
+              "on-tertiary-fixed-variant": "#6700b5",
+              "on-tertiary-container": "#3f0072",
+              "secondary": "#c8c6c5",
+              "primary-fixed": "#d8e2ff",
+              "error": "#ffb4ab",
+              "on-primary-fixed-variant": "#004493",
+              "tertiary-fixed-dim": "#dcb8ff",
+              "on-secondary": "#313030",
+              "on-tertiary-fixed": "#2c0051",
+              "primary-fixed-dim": "#adc6ff",
+              "surface": "#131313",
+              "secondary-fixed-dim": "#c8c6c5",
+              "on-primary": "#002e69",
+              "surface-bright": "#3a3939",
+              "outline-variant": "#414755",
+              "on-surface-variant": "#c1c6d7",
+              "outline": "#8b90a0",
+              "on-primary-container": "#00285c",
+              "tertiary-container": "#b56eff",
+              "on-primary-fixed": "#001a41",
+              "primary-container": "#4b8eff"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {
+              "DEFAULT": "1rem", 
+              "lg": "2rem", 
+              "xl": "3rem", 
+              "full": "9999px"
+            },
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+        }
+        .radar-sweep {
+            background: conic-gradient(from 0deg at 50% 50%, transparent 0deg, rgba(173, 198, 255, 0.03) 180deg, transparent 360deg);
+        }
+        .intelligence-pulse {
+            box-shadow: 0 0 15px rgba(181, 110, 255, 0.3);
+        }
+        .clay-surface {
+            background: linear-gradient(145deg, #201f1f, #1c1b1b);
+            box-shadow: inset 2px 2px 5px rgba(255,255,255,0.05), inset -2px -2px 5px rgba(0,0,0,0.5);
+            border-radius: 2rem; /* 32px */
+        }
+        .holographic-grid {
+            background-image: radial-gradient(circle, rgba(173, 198, 255, 0.08) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+    </style>
+</head>
+<body class="bg-[#0e0e0e] text-on-surface font-body selection:bg-primary/30 min-h-screen overflow-x-hidden">
+<!-- Background Layers -->
+<div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+<div class="absolute inset-0 holographic-grid opacity-30"></div>
+<div class="absolute inset-0 bg-gradient-to-b from-[#131313] via-[#0e0e0e] to-black"></div>
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[200%] h-[200%] radar-sweep opacity-20"></div>
+</div>
+<!-- SideNavBar (Execution from COMPONENTS_3) -->
+<nav class="fixed left-0 top-0 h-full z-50 flex flex-col py-8 bg-neutral-900/80 dark:bg-[#0e0e0e] w-20 hover:w-64 transition-all duration-500 ease-[0.16,1,0.3,1] rounded-r-[3rem] border-r border-white/5 shadow-[4px_0px_24px_rgba(173,198,255,0.05)] group">
+<div class="px-6 mb-12 flex items-center gap-4">
+<div class="text-2xl font-black tracking-tighter text-[#adc6ff]">EF</div>
+<div class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap">
+<p class="font-headline font-bold tracking-tight text-sm text-[#adc6ff]">EduFeedback</p>
+<p class="text-[10px] uppercase tracking-widest text-neutral-500">Sovereign Intelligence</p>
+</div>
+</div>
+<div class="flex-1 space-y-2 px-3">
+<a class="flex items-center gap-4 p-4 rounded-xl transition-all duration-300 hover:bg-white/5 text-neutral-500 hover:text-neutral-200" href="#">
+<span class="material-symbols-outlined text-2xl" data-icon="insights">insights</span>
+<span class="font-headline font-bold tracking-tight text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap">Intelligence Hub</span>
+</a>
+<a class="flex items-center gap-4 p-4 rounded-xl transition-all duration-300 hover:bg-white/5 text-neutral-500 hover:text-neutral-200" href="#">
+<span class="material-symbols-outlined text-2xl" data-icon="security_update_good">security_update_good</span>
+<span class="font-headline font-bold tracking-tight text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap">Audit Engine</span>
+</a>
+<a class="flex items-center gap-4 p-4 rounded-xl transition-all duration-400 scale-95 active:scale-90 bg-gradient-to-r from-[#4b8eff]/20 to-transparent text-[#adc6ff] border-l-4 border-[#adc6ff] shadow-[0_0_15px_rgba(181,110,255,0.3)]" href="#">
+<span class="material-symbols-outlined text-2xl" data-icon="grid_view">grid_view</span>
+<span class="font-headline font-bold tracking-tight text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap">Risk Matrix</span>
+</a>
+<a class="flex items-center gap-4 p-4 rounded-xl transition-all duration-300 hover:bg-white/5 text-neutral-500 hover:text-neutral-200" href="#">
+<span class="material-symbols-outlined text-2xl" data-icon="waves">waves</span>
+<span class="font-headline font-bold tracking-tight text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap">Sentiment Flow</span>
+</a>
+<a class="flex items-center gap-4 p-4 rounded-xl transition-all duration-300 hover:bg-white/5 text-neutral-500 hover:text-neutral-200" href="#">
+<span class="material-symbols-outlined text-2xl" data-icon="account_balance">account_balance</span>
+<span class="font-headline font-bold tracking-tight text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap">Institutional Archive</span>
+</a>
+</div>
+<div class="px-3 pt-4 border-t border-white/5">
+<a class="flex items-center gap-4 p-4 rounded-xl transition-all duration-300 hover:bg-white/5 text-neutral-500 hover:text-neutral-200" href="#">
+<span class="material-symbols-outlined text-2xl" data-icon="settings_slow_motion">settings_slow_motion</span>
+<span class="font-headline font-bold tracking-tight text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap">System Settings</span>
+</a>
+</div>
+</nav>
+<!-- TopNavBar (Execution from COMPONENTS_3) -->
+<header class="fixed top-0 right-0 left-20 z-40 flex justify-between items-center px-12 h-20 bg-[#0e0e0e]/60 backdrop-blur-2xl border-b border-white/10 shadow-[0_4px_30px_rgba(0,0,0,0.5)]">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-4 bg-surface-container-lowest rounded-full px-4 py-2 border border-white/5">
+<span class="material-symbols-outlined text-[#adc6ff] text-lg" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-xs font-headline uppercase tracking-widest w-48 text-on-surface placeholder:text-neutral-600" placeholder="Scan System Identifiers..." type="text"/>
+</div>
+<nav class="flex gap-8">
+<a class="font-headline font-semibold tracking-tight text-xs uppercase text-[#dcb8ff] font-bold underline-offset-8 decoration-2 hover:text-white transition-all duration-300" href="#">Semester Alpha</a>
+<a class="font-headline font-semibold tracking-tight text-xs uppercase text-neutral-400 hover:text-white transition-all duration-300" href="#">Institution Prime</a>
+</nav>
+</div>
+<div class="flex items-center gap-6">
+<button class="text-[#adc6ff] hover:text-white transition-all"><span class="material-symbols-outlined" data-icon="notifications_active">notifications_active</span></button>
+<button class="text-[#adc6ff] hover:text-white transition-all"><span class="material-symbols-outlined" data-icon="query_stats">query_stats</span></button>
+<div class="w-10 h-10 rounded-full border border-white/20 overflow-hidden">
+<img alt="Chief Auditor Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBAD1W6_9wBS0W6l7xn0KKnziMLPIVtVTj6LKqgBMHod3ATUQsKA0snmyqq68USmkX4GSOhTJfIa3xhZ9v5VAt7xvNh_fZCsgAJg6piLL1rH-9nLIc0kd2B2WKxJEDB9_c-8ImwWtfDKvSqBzQDNgWaYcEQWO3K6rtwbP5lse2sdpvS2yoM_aiotMswb03n9RhS1gqJaY21ZbOsJjGizo4NOdhRRu2VL68DLPdsrshOIQ-DiHOBrAaLLUzWFVh4x7AY1Cl0P6Y6DSOt"/>
+</div>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="pl-32 pr-12 pt-32 pb-12 relative z-10">
+<!-- Hero Section: Institutional Risk Forecast -->
+<div class="grid grid-cols-12 gap-8 mb-16">
+<div class="col-span-12 lg:col-span-8">
+<h1 class="font-headline text-[6rem] font-extrabold leading-[0.85] tracking-tighter text-on-background mb-6">
+                    Institutional <br/><span class="text-primary">Risk Forecast.</span>
+</h1>
+<p class="max-w-xl text-on-surface-variant font-light text-xl opacity-80 leading-relaxed">
+                    Real-time neural synthesis of structural vulnerabilities across the tertiary ecosystem. Powered by Sovereign Intelligence nodes.
+                </p>
+</div>
+<div class="col-span-12 lg:col-span-4 flex items-end justify-end">
+<div class="bg-surface-container-high rounded-3xl p-8 border border-white/10 intelligence-pulse backdrop-blur-md">
+<div class="flex items-center gap-2 mb-3 text-tertiary">
+<span class="material-symbols-outlined text-sm" data-icon="auto_awesome">auto_awesome</span>
+<span class="text-[10px] font-headline uppercase tracking-[0.2em] font-bold">Neural Engine Status</span>
+</div>
+<div class="text-3xl font-headline font-bold">Predictive Phase: Alpha-4</div>
+<div class="text-xs text-on-surface-variant mt-2 opacity-60 flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+                        Synchronized: 0.04ms ago
+                    </div>
+</div>
+</div>
+</div>
+<!-- Main Risk Curve Card -->
+<div class="grid grid-cols-12 gap-10">
+<div class="col-span-12 lg:col-span-8">
+<div class="bg-surface-container-low/40 rounded-[3rem] p-10 min-h-[550px] relative overflow-hidden group border border-white/10 backdrop-blur-sm">
+<div class="flex justify-between items-start mb-12 relative z-10">
+<div>
+<h3 class="font-headline text-2xl font-bold tracking-tight mb-1 text-on-surface">Aggregate Probability Variance</h3>
+<p class="text-[10px] text-neutral-500 uppercase tracking-[0.3em]">Node: 0x88F2A-77-DELTA</p>
+</div>
+<div class="flex gap-4">
+<div class="px-6 py-2 bg-primary/10 rounded-full text-[10px] font-headline font-bold uppercase tracking-widest text-primary border border-primary/20 backdrop-blur-xl">Live Audit</div>
+<div class="px-6 py-2 bg-white/5 rounded-full text-[10px] font-headline font-bold uppercase tracking-widest text-neutral-400 border border-white/5">H1 Forecast</div>
+</div>
+</div>
+<!-- Chart Mockup: Glowing Neon Line -->
+<div class="absolute bottom-32 left-10 right-10 h-64 z-0">
+<svg class="w-full h-full overflow-visible" preserveaspectratio="none" viewbox="0 0 1000 200">
+<defs>
+<lineargradient id="glowGradient" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#4b8eff" stop-opacity="0.3"></stop>
+<stop offset="100%" stop-color="#b56eff" stop-opacity="0"></stop>
+</lineargradient>
+<filter id="neonGlow">
+<fegaussianblur result="blur" stddeviation="6"></fegaussianblur>
+<fecomposite in="SourceGraphic" in2="blur" operator="over"></fecomposite>
+</filter>
+</defs>
+<!-- Fog Light Under Curve -->
+<path d="M0,150 Q250,50 500,100 T1000,20 L1000,200 L0,200 Z" fill="url(#glowGradient)"></path>
+<!-- Glowing Neon Line -->
+<path d="M0,150 Q250,50 500,100 T1000,20" fill="none" filter="url(#neonGlow)" stroke="#adc6ff" stroke-linecap="round" stroke-width="4"></path>
+<!-- Points -->
+<circle class="animate-pulse" cx="500" cy="100" fill="#adc6ff" r="6"></circle>
+<circle cx="750" cy="60" fill="#dcb8ff" r="4"></circle>
+</svg>
+</div>
+<!-- Department Risk Stacking Chart Integration -->
+<div class="absolute bottom-10 left-10 right-10 flex items-end gap-3 h-20 px-4">
+<div class="flex-1 flex flex-col gap-1 items-center group/bar">
+<div class="w-full h-14 bg-primary/20 rounded-t-lg transition-all group-hover/bar:bg-primary/40"></div>
+<div class="w-full h-4 bg-tertiary/20 rounded-b-lg"></div>
+<span class="text-[8px] text-neutral-600 mt-2 uppercase font-bold tracking-widest">STEM</span>
+</div>
+<div class="flex-1 flex flex-col gap-1 items-center group/bar">
+<div class="w-full h-8 bg-primary/20 rounded-t-lg transition-all group-hover/bar:bg-primary/40"></div>
+<div class="w-full h-8 bg-tertiary/20 rounded-b-lg"></div>
+<span class="text-[8px] text-neutral-600 mt-2 uppercase font-bold tracking-widest">HUM</span>
+</div>
+<div class="flex-1 flex flex-col gap-1 items-center group/bar">
+<div class="w-full h-20 bg-primary/30 rounded-t-lg transition-all group-hover/bar:bg-primary/50"></div>
+<div class="w-full h-2 bg-tertiary/30 rounded-b-lg"></div>
+<span class="text-[8px] text-neutral-600 mt-2 uppercase font-bold tracking-widest">MED</span>
+</div>
+<div class="flex-1 flex flex-col gap-1 items-center group/bar">
+<div class="w-full h-5 bg-primary/10 rounded-t-lg transition-all group-hover/bar:bg-primary/40"></div>
+<div class="w-full h-14 bg-tertiary/20 rounded-b-lg"></div>
+<span class="text-[8px] text-neutral-600 mt-2 uppercase font-bold tracking-widest">ART</span>
+</div>
+<div class="flex-1 flex flex-col gap-1 items-center group/bar">
+<div class="w-full h-12 bg-primary/20 rounded-t-lg transition-all group-hover/bar:bg-primary/40"></div>
+<div class="w-full h-4 bg-tertiary/10 rounded-b-lg"></div>
+<span class="text-[8px] text-neutral-600 mt-2 uppercase font-bold tracking-widest">LAW</span>
+</div>
+<div class="flex-1 flex flex-col gap-1 items-center group/bar">
+<div class="w-full h-10 bg-primary/10 rounded-t-lg transition-all group-hover/bar:bg-primary/40"></div>
+<div class="w-full h-10 bg-tertiary/40 rounded-b-lg border-x border-tertiary/50"></div>
+<span class="text-[8px] text-neutral-600 mt-2 uppercase font-bold tracking-widest">BUS</span>
+</div>
+<div class="flex-1 flex flex-col gap-1 items-center group/bar">
+<div class="w-full h-16 bg-primary/20 rounded-t-lg transition-all group-hover/bar:bg-primary/40"></div>
+<div class="w-full h-3 bg-tertiary/20 rounded-b-lg"></div>
+<span class="text-[8px] text-neutral-600 mt-2 uppercase font-bold tracking-widest">ENG</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Side Risk Alert Cards -->
+<div class="col-span-12 lg:col-span-4 space-y-6">
+<!-- Dropout Risk -->
+<div class="clay-surface p-8 border border-white/10 group transition-all duration-500 hover:scale-[1.02]">
+<div class="flex justify-between items-start mb-6">
+<div class="w-12 h-12 rounded-2xl bg-error-container/20 flex items-center justify-center text-error">
+<span class="material-symbols-outlined text-2xl" data-icon="warning">warning</span>
+</div>
+<div class="text-[10px] font-headline font-bold text-error uppercase tracking-[0.2em] px-3 py-1.5 bg-error-container/10 rounded-full border border-error/20">Critical</div>
+</div>
+<h4 class="font-headline font-bold text-xl text-on-surface mb-2">Dropout perception risk</h4>
+<p class="text-sm text-on-surface-variant font-light leading-relaxed opacity-70">
+                        Systemic shift detected in year-2 engineering cohorts. Risk coefficient exceeds threshold by 14%. Immediate remediation recommended.
+                    </p>
+<div class="mt-8 flex justify-between items-center">
+<span class="text-3xl font-headline font-extrabold text-error">High</span>
+<button class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-neutral-500 text-sm" data-icon="arrow_forward_ios">arrow_forward_ios</span>
+</button>
+</div>
+</div>
+<!-- Placement Anxiety -->
+<div class="clay-surface p-8 border border-white/10 group transition-all duration-500 hover:scale-[1.02]">
+<div class="flex justify-between items-start mb-6">
+<div class="w-12 h-12 rounded-2xl bg-tertiary-container/20 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-2xl" data-icon="psychology">psychology</span>
+</div>
+<div class="text-[10px] font-headline font-bold text-tertiary uppercase tracking-[0.2em] px-3 py-1.5 bg-tertiary-container/10 rounded-full border border-tertiary/20">Trending</div>
+</div>
+<h4 class="font-headline font-bold text-xl text-on-surface mb-2">Placement anxiety risk</h4>
+<p class="text-sm text-on-surface-variant font-light leading-relaxed opacity-70">
+                        Graduating humanities sectors exhibiting elevated stress-patterns in sentiment flow. Correlated with regional market volatility.
+                    </p>
+<div class="mt-8 flex justify-between items-center">
+<span class="text-3xl font-headline font-extrabold text-tertiary">Medium</span>
+<button class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-neutral-500 text-sm" data-icon="arrow_forward_ios">arrow_forward_ios</span>
+</button>
+</div>
+</div>
+<!-- Teaching Dissatisfaction -->
+<div class="clay-surface p-8 border border-white/10 group transition-all duration-500 hover:scale-[1.02]">
+<div class="flex justify-between items-start mb-6">
+<div class="w-12 h-12 rounded-2xl bg-primary-container/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-2xl" data-icon="school">school</span>
+</div>
+<div class="text-[10px] font-headline font-bold text-primary uppercase tracking-[0.2em] px-3 py-1.5 bg-primary-container/10 rounded-full border border-primary/20">Stable</div>
+</div>
+<h4 class="font-headline font-bold text-xl text-on-surface mb-2">Teaching dissatisfaction risk</h4>
+<p class="text-sm text-on-surface-variant font-light leading-relaxed opacity-70">
+                        Overall faculty-student interaction metrics remain within nominal efficiency parameters. No significant anomalies detected.
+                    </p>
+<div class="mt-8 flex justify-between items-center">
+<span class="text-3xl font-headline font-extrabold text-primary">Low</span>
+<button class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-neutral-500 text-sm" data-icon="arrow_forward_ios">arrow_forward_ios</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Metric Bar -->
+<div class="mt-16 flex flex-wrap gap-8 justify-between items-center bg-[#1a1a1a]/40 backdrop-blur-xl rounded-[2rem] p-10 border border-white/10 shadow-2xl">
+<div class="flex gap-16">
+<div>
+<div class="text-[10px] uppercase tracking-[0.3em] text-neutral-500 font-bold mb-3">System Entropy</div>
+<div class="text-4xl font-headline font-extrabold text-on-surface">0.024 <span class="text-lg text-primary font-normal align-top ml-1">λ</span></div>
+</div>
+<div>
+<div class="text-[10px] uppercase tracking-[0.3em] text-neutral-500 font-bold mb-3">Audit Confidence</div>
+<div class="text-4xl font-headline font-extrabold text-on-surface">99.8<span class="text-lg text-tertiary font-normal align-top ml-1">%</span></div>
+</div>
+<div>
+<div class="text-[10px] uppercase tracking-[0.3em] text-neutral-500 font-bold mb-3">Active Predictions</div>
+<div class="text-4xl font-headline font-extrabold text-on-surface">1,402</div>
+</div>
+</div>
+<div class="flex items-center gap-8">
+<div class="text-right">
+<div class="text-[10px] uppercase font-bold text-neutral-500 tracking-widest mb-1">Autonomous Mode</div>
+<div class="text-xs text-primary flex items-center gap-2 justify-end font-semibold">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span> Active Engagement
+                    </div>
+</div>
+<button class="bg-gradient-to-r from-primary to-[#4b8eff] text-on-primary-fixed px-10 py-5 rounded-full font-headline font-extrabold uppercase tracking-[0.2em] text-[10px] hover:scale-105 transition-all shadow-[0_10px_30px_rgba(173,198,255,0.3)] active:scale-95">
+                    Execute Remediation
+                </button>
+</div>
+</div>
+</main>
+<!-- Background Decoration -->
+<div class="fixed top-0 right-0 w-[50rem] h-[50rem] bg-primary/5 rounded-full blur-[150px] -z-10 pointer-events-none"></div>
+<div class="fixed bottom-0 left-1/4 w-[40rem] h-[40rem] bg-tertiary/5 rounded-full blur-[130px] -z-10 pointer-events-none"></div>
+</body></html>

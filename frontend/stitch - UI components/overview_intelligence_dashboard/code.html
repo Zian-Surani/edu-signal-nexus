@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;400;600;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "inverse-on-surface": "#313030",
+              "on-background": "#e5e2e1",
+              "surface-dim": "#131313",
+              "surface-container-lowest": "#0e0e0e",
+              "surface-container-high": "#2a2a2a",
+              "on-surface": "#e5e2e1",
+              "tertiary-fixed": "#efdbff",
+              "surface-container-low": "#1c1b1b",
+              "secondary-fixed": "#e5e2e1",
+              "on-error": "#690005",
+              "on-tertiary": "#480081",
+              "surface-tint": "#adc6ff",
+              "secondary-container": "#474746",
+              "on-secondary-container": "#b7b5b4",
+              "inverse-surface": "#e5e2e1",
+              "on-secondary-fixed-variant": "#474746",
+              "surface-container-highest": "#353534",
+              "primary": "#adc6ff",
+              "surface-variant": "#353534",
+              "on-secondary-fixed": "#1c1b1b",
+              "background": "#131313",
+              "inverse-primary": "#005bc1",
+              "tertiary": "#dcb8ff",
+              "error-container": "#93000a",
+              "on-error-container": "#ffdad6",
+              "surface-container": "#201f1f",
+              "on-tertiary-fixed-variant": "#6700b5",
+              "on-tertiary-container": "#3f0072",
+              "secondary": "#c8c6c5",
+              "primary-fixed": "#d8e2ff",
+              "error": "#ffb4ab",
+              "on-primary-fixed-variant": "#004493",
+              "tertiary-fixed-dim": "#dcb8ff",
+              "on-secondary": "#313030",
+              "on-tertiary-fixed": "#2c0051",
+              "primary-fixed-dim": "#adc6ff",
+              "surface": "#131313",
+              "secondary-fixed-dim": "#c8c6c5",
+              "on-primary": "#002e69",
+              "surface-bright": "#3a3939",
+              "outline-variant": "#414755",
+              "on-surface-variant": "#c1c6d7",
+              "outline": "#8b90a0",
+              "on-primary-container": "#00285c",
+              "tertiary-container": "#b56eff",
+              "on-primary-fixed": "#001a41",
+              "primary-container": "#4b8eff"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .clay-card {
+            background: linear-gradient(145deg, rgba(42,42,42,1) 0%, rgba(28,27,27,1) 100%);
+            box-shadow: inset 1px 1px 2px rgba(255,255,255,0.05), 
+                        inset -1px -1px 2px rgba(0,0,0,0.5),
+                        8px 8px 16px rgba(0,0,0,0.4);
+        }
+        .intelligence-pulse {
+            box-shadow: 0 0 15px rgba(181, 110, 255, 0.2);
+            border: 1px solid rgba(181, 110, 255, 0.3);
+        }
+        .grid-texture {
+            background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+    </style>
+</head>
+<body class="bg-surface-container-lowest text-on-surface font-body selection:bg-primary/30">
+<!-- SideNavBar Shell -->
+<aside class="fixed left-0 top-0 h-full z-50 flex flex-col py-8 bg-neutral-900/80 dark:bg-[#0e0e0e] h-screen w-20 hover:w-64 transition-all duration-500 ease-[0.16,1,0.3,1] rounded-r-[3rem] border-r border-white/5 shadow-[4px_0px_24px_rgba(173,198,255,0.05)] group">
+<div class="px-6 mb-12 flex items-center gap-4 overflow-hidden">
+<div class="w-8 h-8 rounded-lg bg-gradient-to-br from-primary to-primary-container flex-shrink-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary text-xl">account_balance</span>
+</div>
+<div class="opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap">
+<h1 class="text-2xl font-black tracking-tighter text-[#adc6ff] leading-none">EduFeedback</h1>
+<p class="text-[10px] uppercase tracking-[0.2em] text-neutral-500 mt-1">Sovereign Intelligence</p>
+</div>
+</div>
+<nav class="flex-1 flex flex-col gap-2 px-4">
+<!-- Intelligence Hub - Active -->
+<a class="flex items-center gap-4 p-3 rounded-2xl bg-gradient-to-r from-[#4b8eff]/20 to-transparent text-[#adc6ff] border-l-4 border-[#adc6ff] shadow-[0_0_15px_rgba(181,110,255,0.3)] transition-all duration-400" href="#">
+<span class="material-symbols-outlined shrink-0" data-icon="insights">insights</span>
+<span class="font-headline font-bold tracking-tight text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300">Intelligence Hub</span>
+</a>
+<a class="flex items-center gap-4 p-3 rounded-2xl text-neutral-500 hover:text-neutral-200 hover:bg-white/5 transition-colors duration-300 group/item" href="#">
+<span class="material-symbols-outlined shrink-0" data-icon="security_update_good">security_update_good</span>
+<span class="font-headline font-bold tracking-tight text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300">Audit Engine</span>
+</a>
+<a class="flex items-center gap-4 p-3 rounded-2xl text-neutral-500 hover:text-neutral-200 hover:bg-white/5 transition-colors duration-300 group/item" href="#">
+<span class="material-symbols-outlined shrink-0" data-icon="grid_view">grid_view</span>
+<span class="font-headline font-bold tracking-tight text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300">Risk Matrix</span>
+</a>
+<a class="flex items-center gap-4 p-3 rounded-2xl text-neutral-500 hover:text-neutral-200 hover:bg-white/5 transition-colors duration-300 group/item" href="#">
+<span class="material-symbols-outlined shrink-0" data-icon="waves">waves</span>
+<span class="font-headline font-bold tracking-tight text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300">Sentiment Flow</span>
+</a>
+<a class="flex items-center gap-4 p-3 rounded-2xl text-neutral-500 hover:text-neutral-200 hover:bg-white/5 transition-colors duration-300 group/item" href="#">
+<span class="material-symbols-outlined shrink-0" data-icon="account_balance">account_balance</span>
+<span class="font-headline font-bold tracking-tight text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300">Institutional Archive</span>
+</a>
+</nav>
+<div class="mt-auto px-4">
+<a class="flex items-center gap-4 p-3 rounded-2xl text-neutral-500 hover:text-neutral-200 hover:bg-white/5 transition-colors duration-300" href="#">
+<span class="material-symbols-outlined shrink-0" data-icon="settings_slow_motion">settings_slow_motion</span>
+<span class="font-headline font-bold tracking-tight text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300">System Settings</span>
+</a>
+</div>
+</aside>
+<!-- TopNavBar Shell -->
+<header class="fixed top-0 right-0 left-20 z-40 h-20 px-12 bg-[#0e0e0e]/60 backdrop-blur-2xl flex justify-between items-center border-b border-white/10">
+<div class="flex items-center gap-8">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-neutral-500 group-focus-within:text-primary transition-colors">search</span>
+<input class="bg-surface-container-lowest border-none rounded-full pl-12 pr-6 py-2 w-64 text-[10px] tracking-[0.2em] font-headline font-semibold text-neutral-300 focus:ring-1 focus:ring-tertiary/40 transition-all" placeholder="QUERY AUDIT LOGS..." type="text"/>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-[#dcb8ff] font-headline font-semibold tracking-tight text-xs uppercase underline-offset-8 decoration-2 border-b-2 border-[#dcb8ff] pb-1" href="#">Semester Alpha</a>
+<a class="text-neutral-400 font-headline font-semibold tracking-tight text-xs uppercase hover:text-white transition-all duration-300" href="#">Institution Prime</a>
+</nav>
+</div>
+<div class="flex items-center gap-6">
+<button class="text-neutral-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications_active">notifications_active</span>
+</button>
+<button class="text-neutral-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="query_stats">query_stats</span>
+</button>
+<div class="w-10 h-10 rounded-full border border-white/10 p-0.5 overflow-hidden ring-2 ring-primary/20 ring-offset-2 ring-offset-[#0e0e0e]">
+<img alt="Chief Auditor Profile" class="w-full h-full object-cover rounded-full" data-alt="Close-up professional headshot of a mature executive in a dark tailored suit against a minimalist architectural background with dramatic lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCKY8uNzGFynY651z9OGVDNqUMfhN0Gb_TWqEDGKJASZT1iuOW_cAVjHLKaTD4qn2ttAP2tc9jrd8lkTOzDRiCDXfYt8LDQcYz7bloz6MOBm6skMhWgfrKIspxx86KRGmn0jaR239Dp95SMrEe4iXO09lRiwFhwZ6RLgxxxGUeEuZV52fOSKpK5cqNYQT6VVYpPRapm8THZ9uqZyQjJdNGrWyITy87bqSF5eAS-MmCJXhK6nVhJQUGiulrZSMMQ478GKFhDJJIWrRJp"/>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="ml-20 pt-20 min-h-screen grid-texture">
+<div class="max-w-[1600px] mx-auto px-12 py-12">
+<!-- Hero Header Section -->
+<section class="mb-16 flex flex-col md:flex-row items-end justify-between gap-8">
+<div class="max-w-2xl">
+<span class="inline-block px-3 py-1 rounded-full bg-tertiary/10 text-tertiary text-[10px] font-bold tracking-[0.2em] uppercase mb-4 intelligence-pulse">Active AI Governance</span>
+<h2 class="font-headline font-extrabold text-6xl tracking-tighter text-on-surface mb-4">Institutional <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary via-tertiary to-primary-container">Pulse.</span></h2>
+<p class="text-neutral-500 text-lg font-light leading-relaxed">System-wide sentiment synthesis of 14,202 data points. Emotional landscape remains <span class="text-primary font-semibold italic">Constructive</span> with localized volatility in Infrastructure sectors.</p>
+</div>
+<div class="flex gap-4">
+<div class="clay-card p-6 rounded-xl flex flex-col items-center justify-center min-w-[140px]">
+<span class="text-[10px] font-bold text-neutral-500 uppercase tracking-widest mb-1">Risk Score</span>
+<div class="text-4xl font-headline font-black text-error">02</div>
+<span class="text-[8px] text-error-container mt-1 font-bold">STABLE</span>
+</div>
+</div>
+</section>
+<!-- Floating Clay KPI Tiles -->
+<div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6 mb-12">
+<div class="clay-card p-8 rounded-xl border border-white/5 group hover:scale-[1.02] transition-transform duration-500">
+<div class="flex justify-between items-start mb-6">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="monitoring">monitoring</span>
+<span class="text-[10px] font-bold text-primary px-2 py-0.5 bg-primary/10 rounded-full">+2.4%</span>
+</div>
+<div class="text-3xl font-headline font-extrabold mb-1">84.2%</div>
+<div class="text-xs font-bold text-neutral-500 uppercase tracking-tighter">Satisfaction Index</div>
+</div>
+<div class="clay-card p-8 rounded-xl border border-white/5 group hover:scale-[1.02] transition-transform duration-500">
+<div class="flex justify-between items-start mb-6">
+<span class="material-symbols-outlined text-tertiary text-3xl" data-icon="school">school</span>
+<span class="text-[10px] font-bold text-tertiary px-2 py-0.5 bg-tertiary/10 rounded-full">ELITE</span>
+</div>
+<div class="text-3xl font-headline font-extrabold mb-1">9.1<span class="text-sm text-neutral-500 font-medium">/10</span></div>
+<div class="text-xs font-bold text-neutral-500 uppercase tracking-tighter">Teaching Quality</div>
+</div>
+<div class="clay-card p-8 rounded-xl border border-white/5 group hover:scale-[1.02] transition-transform duration-500">
+<div class="flex justify-between items-start mb-6">
+<span class="material-symbols-outlined text-success text-3xl text-emerald-400" data-icon="mood">mood</span>
+<span class="text-[10px] font-bold text-emerald-400 px-2 py-0.5 bg-emerald-400/10 rounded-full">NOMINAL</span>
+</div>
+<div class="text-3xl font-headline font-extrabold mb-1">Low</div>
+<div class="text-xs font-bold text-neutral-500 uppercase tracking-tighter">Emotional Distress</div>
+</div>
+<div class="clay-card p-8 rounded-xl border border-white/5 group hover:scale-[1.02] transition-transform duration-500">
+<div class="flex justify-between items-start mb-6">
+<span class="material-symbols-outlined text-secondary text-3xl" data-icon="architecture">architecture</span>
+<span class="text-[10px] font-bold text-neutral-400 px-2 py-0.5 bg-neutral-400/10 rounded-full">MID</span>
+</div>
+<div class="text-3xl font-headline font-extrabold mb-1">76%</div>
+<div class="text-xs font-bold text-neutral-500 uppercase tracking-tighter">Infrastructure</div>
+</div>
+<div class="clay-card p-8 rounded-xl border border-white/5 group hover:scale-[1.02] transition-transform duration-500">
+<div class="flex justify-between items-start mb-6">
+<span class="material-symbols-outlined text-primary-container text-3xl" data-icon="work">work</span>
+<span class="text-[10px] font-bold text-primary-container px-2 py-0.5 bg-primary-container/10 rounded-full">HIGH</span>
+</div>
+<div class="text-3xl font-headline font-extrabold mb-1">92.4%</div>
+<div class="text-xs font-bold text-neutral-500 uppercase tracking-tighter">Placement Conf.</div>
+</div>
+</div>
+<!-- Main Canvas Grid -->
+<div class="grid grid-cols-12 gap-8">
+<!-- Large Holographic Chart -->
+<div class="col-span-12 lg:col-span-8 clay-card p-10 rounded-xl relative overflow-hidden intelligence-pulse">
+<div class="flex justify-between items-center mb-12 relative z-10">
+<div>
+<h3 class="font-headline font-bold text-xl tracking-tight">Holographic Sentiment Trend</h3>
+<p class="text-neutral-500 text-xs font-semibold uppercase tracking-widest mt-1">Real-time Synthesis Alpha-7</p>
+</div>
+<div class="flex gap-2">
+<span class="w-3 h-3 rounded-full bg-primary ring-4 ring-primary/20"></span>
+<span class="w-3 h-3 rounded-full bg-tertiary ring-4 ring-tertiary/20"></span>
+<span class="w-3 h-3 rounded-full bg-outline-variant ring-4 ring-outline-variant/20"></span>
+</div>
+</div>
+<div class="h-[400px] flex items-end gap-1 relative">
+<!-- Simulated Chart Visuals -->
+<div class="absolute inset-0 flex items-center justify-center opacity-20 pointer-events-none">
+<div class="w-full h-full border-b border-white/10 flex flex-col justify-between">
+<div class="border-b border-white/5 w-full h-px"></div>
+<div class="border-b border-white/5 w-full h-px"></div>
+<div class="border-b border-white/5 w-full h-px"></div>
+<div class="border-b border-white/5 w-full h-px"></div>
+</div>
+</div>
+<div class="w-full h-full flex items-end justify-between px-4 pb-4">
+<!-- Visual placeholder for a multi-line holographic chart -->
+<svg class="w-full h-64 overflow-visible" preserveaspectratio="none" viewbox="0 0 1000 100">
+<path d="M0 80 Q 250 10 500 50 T 1000 20" fill="none" stroke="url(#gradient-blue)" stroke-linecap="round" stroke-width="4"></path>
+<path d="M0 90 Q 200 60 400 80 T 1000 40" fill="none" stroke="url(#gradient-purple)" stroke-dasharray="10 5" stroke-linecap="round" stroke-width="3"></path>
+<defs>
+<lineargradient id="gradient-blue" x1="0%" x2="100%" y1="0%" y2="0%">
+<stop offset="0%" stop-color="#adc6ff" stop-opacity="0"></stop>
+<stop offset="50%" stop-color="#adc6ff" stop-opacity="1"></stop>
+<stop offset="100%" stop-color="#4b8eff" stop-opacity="0.5"></stop>
+</lineargradient>
+<lineargradient id="gradient-purple" x1="0%" x2="100%" y1="0%" y2="0%">
+<stop offset="0%" stop-color="#dcb8ff" stop-opacity="0"></stop>
+<stop offset="50%" stop-color="#dcb8ff" stop-opacity="1"></stop>
+<stop offset="100%" stop-color="#b56eff" stop-opacity="0.5"></stop>
+</lineargradient>
+</defs>
+</svg>
+</div>
+</div>
+<div class="grid grid-cols-4 mt-8 pt-8 border-t border-white/5 text-center">
+<div>
+<p class="text-[10px] text-neutral-500 font-bold uppercase mb-1">Peak Intensity</p>
+<p class="font-headline font-bold text-primary">04:22 PM</p>
+</div>
+<div>
+<p class="text-[10px] text-neutral-500 font-bold uppercase mb-1">Volatilty</p>
+<p class="font-headline font-bold">1.2%</p>
+</div>
+<div>
+<p class="text-[10px] text-neutral-500 font-bold uppercase mb-1">Confidence</p>
+<p class="font-headline font-bold">98.4%</p>
+</div>
+<div>
+<p class="text-[10px] text-neutral-500 font-bold uppercase mb-1">Source Count</p>
+<p class="font-headline font-bold text-tertiary">14.2K</p>
+</div>
+</div>
+</div>
+<!-- Topic Distribution Donut -->
+<div class="col-span-12 lg:col-span-4 clay-card p-10 rounded-xl">
+<h3 class="font-headline font-bold text-xl tracking-tight mb-8">Topic Distribution</h3>
+<div class="relative flex justify-center py-4">
+<div class="w-64 h-64 rounded-full border-[18px] border-surface-container-highest flex items-center justify-center relative">
+<!-- SVG Donut Simulation -->
+<svg class="absolute inset-0 w-full h-full -rotate-90">
+<circle cx="50%" cy="50%" fill="none" r="113" stroke="#adc6ff" stroke-dasharray="710" stroke-dashoffset="200" stroke-linecap="round" stroke-width="18"></circle>
+<circle cx="50%" cy="50%" fill="none" r="113" stroke="#dcb8ff" stroke-dasharray="710" stroke-dashoffset="550" stroke-linecap="round" stroke-width="18"></circle>
+<circle cx="50%" cy="50%" fill="none" r="113" stroke="#4b8eff" stroke-dasharray="710" stroke-dashoffset="650" stroke-linecap="round" stroke-width="18"></circle>
+</svg>
+<div class="text-center">
+<p class="text-4xl font-headline font-black">2.4K</p>
+<p class="text-[10px] text-neutral-500 font-bold uppercase tracking-widest mt-1">Unique Topics</p>
+</div>
+</div>
+</div>
+<div class="space-y-4 mt-10">
+<div class="flex justify-between items-center text-sm">
+<div class="flex items-center gap-3">
+<span class="w-3 h-3 rounded-full bg-primary"></span>
+<span class="font-semibold text-neutral-300">Curriculum Structure</span>
+</div>
+<span class="font-headline font-bold">42%</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<div class="flex items-center gap-3">
+<span class="w-3 h-3 rounded-full bg-tertiary"></span>
+<span class="font-semibold text-neutral-300">Staff Accessibility</span>
+</div>
+<span class="font-headline font-bold">31%</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<div class="flex items-center gap-3">
+<span class="w-3 h-3 rounded-full bg-primary-container"></span>
+<span class="font-semibold text-neutral-300">Digital Resources</span>
+</div>
+<span class="font-headline font-bold">18%</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<div class="flex items-center gap-3">
+<span class="w-3 h-3 rounded-full bg-surface-container-highest"></span>
+<span class="font-semibold text-neutral-300">Others</span>
+</div>
+<span class="font-headline font-bold">9%</span>
+</div>
+</div>
+</div>
+<!-- Department Comparison Heatmap -->
+<div class="col-span-12 clay-card p-10 rounded-xl">
+<div class="flex justify-between items-end mb-12">
+<div>
+<h3 class="font-headline font-bold text-xl tracking-tight">Department Comparison Heatmap</h3>
+<p class="text-neutral-500 text-xs font-semibold uppercase tracking-widest mt-1">Efficiency x Satisfaction metrics</p>
+</div>
+<div class="flex gap-4">
+<button class="px-6 py-2 bg-white/5 border border-white/10 rounded-full text-[10px] font-bold uppercase tracking-widest hover:bg-white/10 transition-all">Export Report</button>
+<button class="px-6 py-2 bg-gradient-to-r from-primary to-primary-container text-on-primary-fixed rounded-full text-[10px] font-bold uppercase tracking-widest shadow-lg">Refresh Unit</button>
+</div>
+</div>
+<div class="grid grid-cols-6 gap-2">
+<!-- Column Labels -->
+<div class="text-[10px] font-bold text-neutral-500 uppercase tracking-widest text-center py-4"></div>
+<div class="text-[10px] font-bold text-neutral-500 uppercase tracking-widest text-center py-4">Q1 Growth</div>
+<div class="text-[10px] font-bold text-neutral-500 uppercase tracking-widest text-center py-4">Emotional Load</div>
+<div class="text-[10px] font-bold text-neutral-500 uppercase tracking-widest text-center py-4">Peer Impact</div>
+<div class="text-[10px] font-bold text-neutral-500 uppercase tracking-widest text-center py-4">Tech Adoption</div>
+<div class="text-[10px] font-bold text-neutral-500 uppercase tracking-widest text-center py-4">Stability</div>
+<!-- Heatmap Rows -->
+<!-- Row 1 -->
+<div class="text-xs font-bold text-neutral-300 flex items-center pr-4">Computer Science</div>
+<div class="aspect-video rounded-lg bg-primary opacity-90 flex items-center justify-center text-on-primary font-bold">0.92</div>
+<div class="aspect-video rounded-lg bg-primary opacity-60 flex items-center justify-center text-on-primary font-bold">0.65</div>
+<div class="aspect-video rounded-lg bg-primary opacity-100 flex items-center justify-center text-on-primary font-bold">0.98</div>
+<div class="aspect-video rounded-lg bg-primary opacity-80 flex items-center justify-center text-on-primary font-bold">0.82</div>
+<div class="aspect-video rounded-lg bg-primary opacity-40 flex items-center justify-center text-on-primary font-bold">0.42</div>
+<!-- Row 2 -->
+<div class="text-xs font-bold text-neutral-300 flex items-center pr-4">Neural Engineering</div>
+<div class="aspect-video rounded-lg bg-tertiary opacity-80 flex items-center justify-center text-on-tertiary font-bold">0.84</div>
+<div class="aspect-video rounded-lg bg-tertiary opacity-40 flex items-center justify-center text-on-tertiary font-bold">0.45</div>
+<div class="aspect-video rounded-lg bg-tertiary opacity-90 flex items-center justify-center text-on-tertiary font-bold">0.91</div>
+<div class="aspect-video rounded-lg bg-tertiary opacity-100 flex items-center justify-center text-on-tertiary font-bold">0.99</div>
+<div class="aspect-video rounded-lg bg-tertiary opacity-70 flex items-center justify-center text-on-tertiary font-bold">0.76</div>
+<!-- Row 3 -->
+<div class="text-xs font-bold text-neutral-300 flex items-center pr-4">Quantum Physics</div>
+<div class="aspect-video rounded-lg bg-neutral-600 opacity-20 flex items-center justify-center text-neutral-400 font-bold">0.12</div>
+<div class="aspect-video rounded-lg bg-neutral-600 opacity-30 flex items-center justify-center text-neutral-400 font-bold">0.24</div>
+<div class="aspect-video rounded-lg bg-neutral-600 opacity-10 flex items-center justify-center text-neutral-400 font-bold">0.05</div>
+<div class="aspect-video rounded-lg bg-neutral-600 opacity-40 flex items-center justify-center text-neutral-400 font-bold">0.38</div>
+<div class="aspect-video rounded-lg bg-neutral-600 opacity-90 flex items-center justify-center text-neutral-400 font-bold">0.88</div>
+</div>
+<div class="mt-8 flex justify-end gap-6 items-center">
+<span class="text-[10px] font-bold text-neutral-500 uppercase tracking-widest">Efficiency Gradient</span>
+<div class="flex gap-1 h-3 w-48 rounded-full overflow-hidden">
+<div class="flex-1 bg-surface-container-highest"></div>
+<div class="flex-1 bg-primary/40"></div>
+<div class="flex-1 bg-primary/70"></div>
+<div class="flex-1 bg-primary"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Action Intelligence Trigger -->
+<div class="fixed bottom-12 right-12 z-50">
+<button class="group flex items-center gap-4 bg-tertiary hover:bg-tertiary-fixed-dim p-2 pl-6 rounded-full shadow-2xl transition-all duration-500 hover:scale-105 active:scale-95">
+<span class="text-[10px] font-black uppercase tracking-widest text-on-tertiary opacity-0 group-hover:opacity-100 -translate-x-4 group-hover:translate-x-0 transition-all duration-500">Analyze Snapshot</span>
+<div class="w-12 h-12 rounded-full bg-on-tertiary flex items-center justify-center shadow-lg">
+<span class="material-symbols-outlined text-tertiary text-2xl" data-icon="auto_awesome">auto_awesome</span>
+</div>
+</button>
+</div>
+</body></html>
