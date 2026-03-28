@@ -21,7 +21,25 @@ EduFeedback is a full-stack institutional intelligence web app for analyzing stu
 | --- | --- |
 | ![Preview 03](images/Screenshot%202026-03-28%20120706.png) | ![Preview 04](images/Screenshot%202026-03-28%20120717.png) |
 
-More UI snapshots are available in the top-level `images/` folder.
+| Preview 05 | Preview 06 |
+| --- | --- |
+| ![Preview 05](images/Screenshot%202026-03-28%20120725.png) | ![Preview 06](images/Screenshot%202026-03-28%20120731.png) |
+
+| Preview 07 | Preview 08 |
+| --- | --- |
+| ![Preview 07](images/Screenshot%202026-03-28%20120738.png) | ![Preview 08](images/Screenshot%202026-03-28%20120745.png) |
+
+| Preview 09 | Preview 10 |
+| --- | --- |
+| ![Preview 09](images/Screenshot%202026-03-28%20120756.png) | ![Preview 10](images/Screenshot%202026-03-28%20120805.png) |
+
+| Preview 11 | Preview 12 |
+| --- | --- |
+| ![Preview 11](images/Screenshot%202026-03-28%20120816.png) | ![Preview 12](images/Screenshot%202026-03-28%20120824.png) |
+
+| Preview 13 |
+| --- |
+| ![Preview 13](images/Screenshot%202026-03-28%20120832.png) |
 
 ## Repo Layout
 
